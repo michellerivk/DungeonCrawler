@@ -1,24 +1,8 @@
 # Dungeon Crawler
 
-A C# console game where you explore a randomized grid, fight monsters in automatic turns, and build up your stats before clearing the exit.
+A console-based dungeon crawler built with C# and .NET 10, without a game engine. Explore randomized dungeons, fight monsters, collect loot, and develop your character through stat-based progression.
 
-## Getting started
-
-Install the .NET 10 SDK, then run these commands from the repository root.
-
-```sh
-dotnet build
-dotnet run --project DungeonCrawler
-dotnet run --project DungeonCrawler -- --seed 42
-dotnet test
-```
-
-Use `--seed` to reproduce a run with the same choices.
-
-## Controls
-
-- Choose **Start game**, **How to play**, or **Exit** from the main menu.
-- Use `w`/`up`, `a`/`left`, `s`/`down`, or `d`/`right` to move, `help` to show controls, and `quit` to exit.
+The project focuses on object-oriented gameplay architecture, procedural generation, event-driven systems, and automated testing.
 
 ## Gameplay
 
@@ -30,15 +14,14 @@ Use `--seed` to reproduce a run with the same choices.
 - Each room pays its reward once, and clearing the exit wins the run.
 - Each of the ten attempts starts at full HP, and retries preserve earned stats, XP, remaining shields, keys, and clears while resetting the failed encounter.
 
-## Dungeon generation
-
-The generator starts with training, lays a random door-free route right and down using regular fights and bonus rooms, then fills side rooms with all room and monster types.
-
-Route enemies scale with earlier route fights, so players can reach the exit without keys or random loot, including on a 1×1 map.
-
 ## Architecture
 
-C# and .NET 10 power an MVC console app where controllers run the game, models own gameplay state, and views handle terminal input and output.
+The project follows an MVC-based architecture, separating gameplay logic from console presentation.
+
+- **Models:** Manage gameplay state, player progression, rooms, and polymorphic enemy behavior.
+- **Views:** Handle console input, rendering, and gameplay feedback.
+- **Controllers:** Coordinate game flow, player actions, and interactions between systems.
+- **Systems:** Handle combat resolution, procedural dungeon generation, and event-driven loot distribution.
 
 ```mermaid
 flowchart LR
@@ -63,6 +46,30 @@ flowchart LR
 
 - Monster subclasses extend the base attack and damage rules, while Room subclasses supply training or treasure rewards or check door access.
 - Each run creates its own LootSystem, whose `LootGranted` event updates the player and view until the controller removes both handlers on exit.
+
+## Dungeon generation
+
+The generator starts with training, lays a random door-free route right and down using regular fights and bonus rooms, then fills side rooms with all room and monster types.
+
+Route enemies scale with earlier route fights. The generator guarantees a door-free route to the exit, including on a 1×1 map, so progression along that route does not require keys or random loot. This guarantees a route, not victory regardless of player choices.
+
+## Getting started
+
+Install the .NET 10 SDK, then run these commands from the repository root.
+
+```sh
+dotnet build
+dotnet run --project DungeonCrawler
+dotnet run --project DungeonCrawler -- --seed 42
+dotnet test
+```
+
+Use `--seed` to reproduce a run with the same choices.
+
+## Controls
+
+- Choose **Start game**, **How to play**, or **Exit** from the main menu.
+- Use `w`/`up`, `a`/`left`, `s`/`down`, or `d`/`right` to move, `help` to show controls, and `quit` to exit.
 
 ## Tests
 
